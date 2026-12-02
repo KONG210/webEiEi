@@ -1,0 +1,1339 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ITDS241 Study Hub — สรุปและติวเข้ม Web Technologies</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Thai:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --surface-hover: #f1f5f9;
+      --text: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --border-soft: rgba(15, 23, 42, 0.06);
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-soft: rgba(79, 70, 229, 0.1);
+      --accent: #0ea5e9;
+      --success: #16a34a;
+      --success-soft: rgba(22, 163, 74, 0.1);
+      --warn: #d97706;
+      --warn-soft: rgba(245, 158, 11, 0.12);
+      --danger: #dc2626;
+      --danger-soft: rgba(220, 38, 38, 0.1);
+      --code-bg: #0f172a;
+      --code-header: #1e293b;
+      --code-text: #e2e8f0;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 4px 16px rgba(15, 23, 42, 0.06);
+      --shadow-lg: 0 12px 32px rgba(15, 23, 42, 0.08);
+      --radius: 16px;
+      --radius-sm: 10px;
+      --font-sans: 'Plus Jakarta Sans', 'Noto Sans Thai', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'JetBrains Mono', 'Cascadia Code', Consolas, monospace;
+      --base-size: 16px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #070b14;
+      --surface: #0f172a;
+      --surface-2: #162033;
+      --surface-hover: #1e293b;
+      --text: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border: #1e293b;
+      --border-soft: rgba(255, 255, 255, 0.06);
+      --primary: #818cf8;
+      --primary-hover: #6366f1;
+      --primary-soft: rgba(129, 140, 248, 0.15);
+      --accent: #38bdf8;
+      --success: #4ade80;
+      --success-soft: rgba(74, 222, 128, 0.14);
+      --warn: #fbbf24;
+      --warn-soft: rgba(251, 191, 36, 0.14);
+      --danger: #f87171;
+      --danger-soft: rgba(248, 113, 113, 0.14);
+      --code-bg: #030712;
+      --code-header: #111827;
+      --code-text: #e2e8f0;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.35);
+      --shadow-lg: 0 14px 36px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; }
+    html { font-size: var(--base-size); scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.8;
+      display: flex;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+    /* Top Reading Progress */
+    .read-progress {
+      position: fixed;
+      top: 0;
+      left: 310px;
+      right: 0;
+      height: 3px;
+      background: transparent;
+      z-index: 60;
+      pointer-events: none;
+    }
+    .read-progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      transition: width 0.1s linear;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 310px;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      z-index: 50;
+      transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .sidebar-header {
+      padding: 20px 18px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.95rem;
+      letter-spacing: -0.02em;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+      flex-shrink: 0;
+    }
+    .brand h1 {
+      font-size: 1rem;
+      margin: 0;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+    .brand span {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      display: block;
+      margin-top: 2px;
+    }
+
+    .icon-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 9px;
+      padding: 6px 10px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: all 0.15s ease;
+    }
+    .icon-btn:hover { background: var(--surface-hover); border-color: var(--primary); }
+
+    .progress-wrap {
+      background: var(--surface-2);
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+    }
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+    .progress-bar {
+      height: 7px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      width: 0%;
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .search-wrap {
+      position: relative;
+    }
+    .search-icon {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+    .search-box {
+      width: 100%;
+      padding: 9px 12px 9px 32px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.85rem;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .search-box:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+
+    .nav-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 10px 12px 24px;
+    }
+
+    .nav-group-title {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      font-weight: 700;
+      padding: 14px 8px 5px;
+    }
+
+    .nav-item {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-secondary);
+      padding: 9px 10px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 0.85rem;
+      font-family: inherit;
+      transition: all 0.15s ease;
+      margin-bottom: 3px;
+    }
+    .nav-item:hover { background: var(--surface-hover); color: var(--text); }
+    .nav-item.active {
+      background: var(--primary-soft);
+      border-color: rgba(79, 70, 229, 0.22);
+      color: var(--primary);
+      font-weight: 600;
+    }
+    .nav-badge {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--surface-2);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .nav-item.active .nav-badge {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .nav-check {
+      margin-left: auto;
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      background: var(--success-soft);
+      color: var(--success);
+      display: grid;
+      place-items: center;
+      font-size: 0.72rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    /* Main Layout */
+    .main {
+      margin-left: 310px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 28px;
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    [data-theme="dark"] .topbar {
+      background: rgba(15, 23, 42, 0.82);
+    }
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    .menu-btn { display: none; }
+    .breadcrumb {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .breadcrumb strong { color: var(--text); font-weight: 600; }
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .content {
+      max-width: 900px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 28px 28px 72px;
+    }
+
+    /* Hero & Lesson Header */
+    .hero-banner {
+      background: linear-gradient(135deg, #4f46e5 0%, #2563eb 55%, #0ea5e9 100%);
+      color: #fff;
+      border-radius: 20px;
+      padding: 32px 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 14px 34px rgba(37, 99, 235, 0.22);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-banner::after {
+      content: "";
+      position: absolute;
+      right: -40px;
+      top: -40px;
+      width: 220px;
+      height: 220px;
+      background: radial-gradient(circle, rgba(255,255,255,0.18) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+    .hero-banner h2 {
+      margin: 0 0 8px;
+      font-size: 1.75rem;
+      line-height: 1.28;
+      font-weight: 800;
+    }
+    .hero-banner p {
+      margin: 0;
+      opacity: 0.92;
+      font-size: 0.95rem;
+      max-width: 680px;
+    }
+
+    .lesson-header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px 28px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
+    }
+    .lesson-header::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--mod-color, var(--primary)), var(--accent));
+    }
+    .lesson-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+    .lesson-header h2 {
+      margin: 4px 0 10px;
+      font-size: 1.55rem;
+      line-height: 1.32;
+      font-weight: 800;
+    }
+    .lesson-summary {
+      color: var(--text-muted);
+      margin: 0;
+      font-size: 0.95rem;
+    }
+
+    .done-btn {
+      padding: 7px 14px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      cursor: pointer;
+      font-size: 0.82rem;
+      font-weight: 600;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+    .done-btn:hover { border-color: var(--success); }
+    .done-btn.completed {
+      background: var(--success-soft);
+      color: var(--success);
+      border-color: var(--success);
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 26px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+    .card h3 {
+      margin-top: 0;
+      margin-bottom: 14px;
+      font-size: 1.16rem;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .card h3::before {
+      content: "";
+      width: 4px;
+      height: 18px;
+      border-radius: 4px;
+      background: var(--mod-color, var(--primary));
+      flex-shrink: 0;
+    }
+    .card h4 {
+      margin: 18px 0 8px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .card p { margin: 8px 0 12px; color: var(--text-secondary); }
+    .card ul, .card ol {
+      padding-left: 22px;
+      margin: 8px 0 14px;
+      color: var(--text-secondary);
+    }
+    .card li { margin-bottom: 7px; }
+    .card strong { color: var(--text); }
+
+    /* Inline Code & Code Window */
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.85em;
+      background: var(--surface-hover);
+      border: 1px solid var(--border);
+      padding: 1px 6px;
+      border-radius: 6px;
+      color: var(--primary);
+    }
+    .code-wrap {
+      margin: 16px 0;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: var(--shadow-md);
+      background: var(--code-bg);
+    }
+    .code-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 14px;
+      background: var(--code-header);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    }
+    .code-dots {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .code-dots span {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .code-dots span:nth-child(1) { background: #ef4444; }
+    .code-dots span:nth-child(2) { background: #f59e0b; }
+    .code-dots span:nth-child(3) { background: #22c55e; }
+    .code-label {
+      margin-left: 8px;
+      font-size: 0.74rem;
+      color: #94a3b8;
+      font-family: var(--font-mono);
+    }
+    pre {
+      margin: 0;
+      background: var(--code-bg);
+      color: var(--code-text);
+      padding: 16px 18px;
+      overflow-x: auto;
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      line-height: 1.6;
+    }
+    pre code {
+      background: none;
+      border: none;
+      color: inherit;
+      padding: 0;
+      font-size: inherit;
+    }
+    .copy-btn {
+      background: rgba(255, 255, 255, 0.08);
+      color: #e2e8f0;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 6px;
+      padding: 3px 10px;
+      font-size: 0.72rem;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .copy-btn:hover { background: rgba(255, 255, 255, 0.18); }
+
+    /* Callouts */
+    .callout {
+      padding: 16px 18px;
+      border-radius: 12px;
+      margin: 16px 0;
+      border: 1px solid;
+      border-left-width: 4px;
+      font-size: 0.93rem;
+    }
+    .callout-tip {
+      background: var(--primary-soft);
+      border-color: rgba(79, 70, 229, 0.25);
+      border-left-color: var(--primary);
+    }
+    .callout-exam {
+      background: var(--warn-soft);
+      border-color: rgba(245, 158, 11, 0.3);
+      border-left-color: var(--warn);
+    }
+    .callout-warn {
+      background: var(--danger-soft);
+      border-color: rgba(220, 38, 38, 0.3);
+      border-left-color: var(--danger);
+    }
+    .callout-title {
+      font-weight: 700;
+      margin-bottom: 6px;
+      display: block;
+      color: var(--text);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 14px 0;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+    th, td {
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px;
+      text-align: left;
+      vertical-align: top;
+    }
+    tr:last-child td { border-bottom: none; }
+    th {
+      background: var(--surface-2);
+      font-weight: 700;
+      color: var(--text);
+    }
+    tbody tr:hover { background: var(--surface-hover); }
+
+    /* Architecture Flow on Overview */
+    .arch-flow {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin: 16px 0;
+    }
+    .arch-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+    }
+    .arch-icon { font-size: 1.5rem; margin-bottom: 4px; }
+    .arch-box h5 { margin: 0 0 4px; font-size: 0.88rem; color: var(--primary); }
+    .arch-box p { margin: 0; font-size: 0.78rem; color: var(--text-muted); line-height: 1.45; }
+
+    /* Roadmap Grid */
+    .roadmap-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+    .roadmap-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .roadmap-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-md);
+      background: var(--surface);
+    }
+    .roadmap-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .roadmap-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      color: #fff;
+    }
+    .roadmap-card h4 { margin: 4px 0; color: var(--text); font-size: 0.96rem; }
+    .roadmap-card p { margin: 0; font-size: 0.82rem; color: var(--text-muted); line-height: 1.55; }
+
+    /* Pagination */
+    .pager {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 28px;
+    }
+    .pager-btn {
+      padding: 12px 18px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.88rem;
+      font-family: inherit;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.15s ease;
+    }
+    .pager-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      color: var(--primary);
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-md);
+    }
+    .pager-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    /* Quiz */
+    .quiz-scoreboard {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
+      position: sticky;
+      top: 58px;
+      z-index: 30;
+    }
+    .quiz-stats {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+    .quiz-q {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+    .quiz-opt {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      width: 100%;
+      text-align: left;
+      padding: 11px 14px;
+      margin: 8px 0;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      cursor: pointer;
+      font-size: 0.91rem;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+    .quiz-opt:hover:not(:disabled) { border-color: var(--primary); background: var(--surface-hover); }
+    .quiz-opt.correct { background: var(--success-soft); border-color: var(--success); color: var(--success); font-weight: 600; }
+    .quiz-opt.wrong { background: var(--danger-soft); border-color: var(--danger); color: var(--danger); }
+    .quiz-exp {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--primary-soft);
+      font-size: 0.88rem;
+      display: none;
+    }
+    .quiz-selector {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .quiz-pill {
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      font-size: 0.82rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+    .quiz-pill:hover { border-color: var(--primary); color: var(--primary); }
+    .quiz-pill.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .quiz-pill .q-score {
+      font-size: 0.72rem;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(22, 163, 74, 0.15);
+      color: var(--success);
+    }
+    .quiz-pill.active .q-score {
+      background: rgba(255, 255, 255, 0.22);
+      color: #fff;
+    }
+    .quiz-cta {
+      margin-top: 22px;
+      padding: 18px 22px;
+      border-radius: var(--radius);
+      background: linear-gradient(135deg, var(--primary-soft), rgba(14, 165, 233, 0.1));
+      border: 1px solid rgba(79, 70, 229, 0.2);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .quiz-cta-btn {
+      padding: 10px 18px;
+      border-radius: 10px;
+      border: none;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.88rem;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .quiz-cta-btn:hover { background: var(--primary-hover); }
+
+    @media (max-width: 900px) {
+      .sidebar { transform: translateX(-100%); }
+      .sidebar.open { transform: translateX(0); box-shadow: 0 0 40px rgba(0,0,0,0.45); }
+      .main { margin-left: 0; }
+      .read-progress { left: 0; }
+      .menu-btn { display: inline-flex; }
+      .topbar { padding: 10px 16px; }
+      .content { padding: 20px 16px 56px; }
+      .arch-flow { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 520px) {
+      .arch-flow { grid-template-columns: 1fr; }
+      .pager { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <div class="read-progress"><div class="read-progress-bar" id="readProgressBar"></div></div>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="brand">
+        <div class="brand-left">
+          <div class="brand-logo">241</div>
+          <div>
+            <h1>ITDS241 Study Hub</h1>
+            <span>สรุปครบ 13 บทเรียน (ไทย + โค้ด)</span>
+          </div>
+        </div>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-label">
+          <span>ความคืบหน้าการอ่าน</span>
+          <span id="progressText">0/12 บท</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+      </div>
+      <div class="search-wrap">
+        <span class="search-icon">🔍</span>
+        <input type="text" class="search-box" id="searchInput" placeholder="ค้นหา เช่น JWT, CORS, Flex..." />
+      </div>
+    </div>
+    <nav class="nav-list" id="navList"></nav>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="icon-btn menu-btn" id="menuBtn">☰ เมนู</button>
+        <div class="breadcrumb" id="breadcrumb"><strong>ภาพรวมทั้งหมด</strong></div>
+      </div>
+      <div class="topbar-actions">
+        <button class="icon-btn" onclick="changeFontSize(-1)" title="ลดขนาดตัวอักษร">A-</button>
+        <button class="icon-btn" onclick="changeFontSize(1)" title="เพิ่มขนาดตัวอักษร">A+</button>
+        <button class="icon-btn" id="themeBtn" title="สลับโหมดสี">🌙</button>
+      </div>
+    </header>
+
+    <main class="content" id="content"></main>
+  </div>
+
+  <script src="lectures-data.js"></script>
+  <script src="quizzes-data.js"></script>
+  <script>
+    const MODULE_COLORS = {
+      'บทที่ 1–2: พื้นฐานเว็บ & HTML5': '#ea580c',
+      'บทที่ 3–4: CSS & Responsive Design': '#0284c7',
+      'บทที่ 5–6: JavaScript, OOP & DOM': '#ca8a04',
+      'บทที่ 9–11: Node.js & Express': '#16a34a',
+      'บทที่ 12–13: Web Services & Security': '#7c3aed',
+      'บทที่ 14: React': '#0891b2'
+    };
+
+    const state = {
+      currentId: localStorage.getItem('itds241_current') || 'overview',
+      completed: JSON.parse(localStorage.getItem('itds241_done') || '[]'),
+      theme: localStorage.getItem('itds241_theme') || 'light',
+      fontSize: parseInt(localStorage.getItem('itds241_font') || '16', 10),
+      search: '',
+      quizTopic: localStorage.getItem('itds241_quiz_topic') || 'lec1',
+      quizAnswers: JSON.parse(localStorage.getItem('itds241_quiz_answers') || '{}')
+    };
+
+    function escHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    function applyTheme() {
+      document.documentElement.setAttribute('data-theme', state.theme);
+      document.getElementById('themeBtn').textContent = state.theme === 'dark' ? '☀️ โหมดสว่าง' : '🌙 โหมดมืด';
+    }
+
+    function applyFontSize() {
+      document.documentElement.style.setProperty('--base-size', state.fontSize + 'px');
+    }
+
+    window.changeFontSize = function(delta) {
+      state.fontSize = Math.min(20, Math.max(13, state.fontSize + delta));
+      localStorage.setItem('itds241_font', state.fontSize);
+      applyFontSize();
+    };
+
+    document.getElementById('themeBtn').onclick = () => {
+      state.theme = state.theme === 'dark' ? 'light' : 'dark';
+      localStorage.setItem('itds241_theme', state.theme);
+      applyTheme();
+    };
+
+    document.getElementById('menuBtn').onclick = () => {
+      document.getElementById('sidebar').classList.toggle('open');
+    };
+
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      state.search = e.target.value.trim().toLowerCase();
+      renderNav();
+    });
+
+    window.addEventListener('scroll', () => {
+      const h = document.documentElement;
+      const scrolled = h.scrollTop / (h.scrollHeight - h.clientHeight || 1);
+      document.getElementById('readProgressBar').style.width = `${Math.min(100, Math.round(scrolled * 100))}%`;
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (document.activeElement.tagName === 'INPUT') return;
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+        const idx = LESSONS.findIndex(l => l.id === state.currentId);
+        if (idx === -1) return;
+        if (e.key === 'ArrowRight' && idx < LESSONS.length - 1) selectPage(LESSONS[idx + 1].id);
+        if (e.key === 'ArrowLeft' && idx > 0) selectPage(LESSONS[idx - 1].id);
+      }
+    });
+
+    function updateProgress() {
+      const total = LESSONS.length;
+      const done = state.completed.length;
+      document.getElementById('progressText').textContent = `${done}/${total} บท`;
+      document.getElementById('progressFill').style.width = `${Math.round((done / total) * 100)}%`;
+    }
+
+    function toggleComplete(id) {
+      if (state.completed.includes(id)) {
+        state.completed = state.completed.filter(x => x !== id);
+      } else {
+        state.completed.push(id);
+      }
+      localStorage.setItem('itds241_done', JSON.stringify(state.completed));
+      updateProgress();
+      renderNav();
+      renderContent();
+    }
+
+    function selectPage(id) {
+      state.currentId = id;
+      localStorage.setItem('itds241_current', id);
+      document.getElementById('sidebar').classList.remove('open');
+      renderNav();
+      renderContent();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderNav() {
+      const nav = document.getElementById('navList');
+      let html = '';
+
+      if (!state.search) {
+        html += `<button class="nav-item ${state.currentId === 'overview' ? 'active' : ''}" onclick="selectPage('overview')">
+          <span class="nav-badge">ภาพรวม</span>
+          <span>Roadmap &amp; แผนผังระบบ</span>
+        </button>`;
+        html += `<button class="nav-item ${state.currentId === 'quiz' ? 'active' : ''}" onclick="selectPage('quiz')">
+          <span class="nav-badge">Quiz</span>
+          <span>แบบฝึกหัด (บทละ 15 ข้อ)</span>
+        </button>`;
+      }
+
+      const groups = [...new Set(LESSONS.map(l => l.group))];
+      groups.forEach(group => {
+        const items = LESSONS.filter(l => {
+          if (l.group !== group) return false;
+          if (!state.search) return true;
+          const hay = (l.title + ' ' + l.shortTitle + ' ' + l.summary + ' ' + l.html).toLowerCase();
+          return hay.includes(state.search);
+        });
+        if (items.length === 0) return;
+        html += `<div class="nav-group-title">${group}</div>`;
+        items.forEach(l => {
+          const active = state.currentId === l.id ? 'active' : '';
+          const isDone = state.completed.includes(l.id);
+          html += `<button class="nav-item ${active}" onclick="selectPage('${l.id}')">
+            <span class="nav-badge">${l.badge}</span>
+            <span>${l.shortTitle}</span>
+            ${isDone ? '<span class="nav-check">✓</span>' : ''}
+          </button>`;
+        });
+      });
+
+      nav.innerHTML = html;
+    }
+
+    function enhanceCodeBlocks() {
+      document.querySelectorAll('pre').forEach(pre => {
+        if (pre.parentElement.classList.contains('code-wrap')) return;
+        const wrap = document.createElement('div');
+        wrap.className = 'code-wrap';
+
+        const bar = document.createElement('div');
+        bar.className = 'code-bar';
+        bar.innerHTML = `<div class="code-dots"><span></span><span></span><span></span><span class="code-label">example</span></div>`;
+
+        const btn = document.createElement('button');
+        btn.className = 'copy-btn';
+        btn.textContent = 'Copy';
+        btn.onclick = () => {
+          navigator.clipboard.writeText(pre.innerText).then(() => {
+            btn.textContent = '✓ Copied';
+            setTimeout(() => btn.textContent = 'Copy', 1500);
+          });
+        };
+        bar.appendChild(btn);
+
+        pre.parentNode.insertBefore(wrap, pre);
+        wrap.appendChild(bar);
+        wrap.appendChild(pre);
+      });
+    }
+
+    function renderOverview() {
+      document.getElementById('breadcrumb').innerHTML = '<strong>ภาพรวมทั้งหมด</strong> &nbsp;•&nbsp; Full-Stack Web Roadmap';
+      const cards = LESSONS.map(l => {
+        const color = MODULE_COLORS[l.group] || '#4f46e5';
+        const isDone = state.completed.includes(l.id);
+        return `
+          <div class="roadmap-card" onclick="selectPage('${l.id}')">
+            <div>
+              <div class="roadmap-top">
+                <span class="roadmap-badge" style="background:${color}">${l.badge}</span>
+                ${isDone ? '<span style="color:var(--success); font-size:0.78rem; font-weight:700;">✓ อ่านแล้ว</span>' : ''}
+              </div>
+              <h4>${l.shortTitle}</h4>
+              <p>${l.summary}</p>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      return `
+        <div class="hero-banner">
+          <div class="hero-pill">📚 ITDS241 Web Technologies &amp; Applications</div>
+          <h2>สรุปและติวเข้มครบทั้ง 13 บทเรียน</h2>
+          <p>เรียบเรียงใหม่ให้อ่านง่ายเป็นลำดับขั้น ตั้งแต่พื้นฐาน Internet, HTML5, CSS/Bootstrap, JavaScript/DOM ไปจนถึง Node.js/Express, MySQL, REST API, JWT และ React</p>
+        </div>
+
+        <div class="card">
+          <h3>สถาปัตยกรรมเว็บตั้งแต่ต้นจนจบ (Big Picture)</h3>
+          <div class="arch-flow">
+            <div class="arch-box">
+              <div class="arch-icon">🌐</div>
+              <h5>1. Network &amp; HTTP</h5>
+              <p>TCP/IP, DNS, URL, Ports (80/21/25), HTTP Request &amp; Response</p>
+            </div>
+            <div class="arch-box">
+              <div class="arch-icon">🎨</div>
+              <h5>2. Front-end (Lec 1–6)</h5>
+              <p>HTML5 + CSS3/Flex/Bootstrap + JS/OOP/DOM + React (Lec 14)</p>
+            </div>
+            <div class="arch-box">
+              <div class="arch-icon">⚙️</div>
+              <h5>3. Back-end (Lec 9–11)</h5>
+              <p>Node.js Event Loop, Express Router, Form GET/POST, Cookies &amp; Session</p>
+            </div>
+            <div class="arch-box">
+              <div class="arch-icon">🔐</div>
+              <h5>4. API &amp; DB (Lec 11–13)</h5>
+              <p>MySQL (mysql2), JSON, REST CRUD, CORS, JWT Auth, Fetch &amp; Axios</p>
+            </div>
+          </div>
+          <div class="callout callout-tip">
+            <span class="callout-title">💡 เคล็ดลับการใช้งาน</span>
+            ใช้ปุ่มลูกศร <strong>← / →</strong> บนคีย์บอร์ดเพื่อเปลี่ยนบทเรียนได้ทันที กดปุ่ม <strong>A- / A+</strong> ด้านบนเพื่อปรับขนาดตัวอักษร และเช็ก <strong>"อ่านบทนี้จบแล้ว"</strong> เพื่อเก็บสถิติความคืบหน้าครับ
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>สารบัญบทเรียนทั้งหมด (คลิกเพื่อเริ่มอ่าน)</h3>
+          <div class="roadmap-grid">${cards}</div>
+        </div>
+      `;
+    }
+
+    function getQuizList(topicId) {
+      if (topicId === 'mixed') return QUIZ_QUESTIONS;
+      return LECTURE_QUIZZES[topicId] || LECTURE_QUIZZES.lec1;
+    }
+
+    function getTopicScore(topicId) {
+      const qs = getQuizList(topicId);
+      const ansMap = state.quizAnswers[topicId] || {};
+      const answered = Object.keys(ansMap).length;
+      const correct = Object.entries(ansMap).filter(([i, ans]) => qs[i] && qs[i].answer === ans).length;
+      return { answered, correct, total: qs.length };
+    }
+
+    window.selectQuizTopic = function(topicId) {
+      state.quizTopic = topicId;
+      localStorage.setItem('itds241_quiz_topic', topicId);
+      renderContent();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    window.openLessonQuiz = function(lessonId) {
+      state.quizTopic = lessonId;
+      localStorage.setItem('itds241_quiz_topic', lessonId);
+      selectPage('quiz');
+    };
+
+    function renderQuiz() {
+      const topicId = state.quizTopic || 'lec1';
+      const qs = getQuizList(topicId);
+      const ansMap = state.quizAnswers[topicId] || {};
+      const { answered, correct, total } = getTopicScore(topicId);
+
+      const currentLesson = LESSONS.find(l => l.id === topicId);
+      const topicTitle = topicId === 'mixed'
+        ? 'รวมทุกบท (15 ข้อ)'
+        : `${currentLesson.badge}: ${currentLesson.shortTitle}`;
+
+      document.getElementById('breadcrumb').innerHTML = `<strong>แบบฝึกหัด</strong> &nbsp;/&nbsp; ${topicTitle}`;
+
+      const pillsHtml = [
+        ...LESSONS.map(l => {
+          const s = getTopicScore(l.id);
+          return `<button class="quiz-pill ${topicId === l.id ? 'active' : ''}" onclick="selectQuizTopic('${l.id}')">
+            <span>${l.badge}</span>
+            ${s.answered > 0 ? `<span class="q-score">${s.correct}/${s.total}</span>` : ''}
+          </button>`;
+        }),
+        (() => {
+          const s = getTopicScore('mixed');
+          return `<button class="quiz-pill ${topicId === 'mixed' ? 'active' : ''}" onclick="selectQuizTopic('mixed')">
+            <span>รวมทุกบท</span>
+            ${s.answered > 0 ? `<span class="q-score">${s.correct}/${s.total}</span>` : ''}
+          </button>`;
+        })()
+      ].join('');
+
+      const qHtml = qs.map((q, idx) => {
+        const chosen = ansMap[idx];
+        const isAnswered = chosen !== undefined;
+        const opts = q.options.map((opt, oIdx) => {
+          let cls = 'quiz-opt';
+          if (isAnswered) {
+            if (oIdx === q.answer) cls += ' correct';
+            else if (oIdx === chosen && chosen !== q.answer) cls += ' wrong';
+          }
+          return `
+            <button class="${cls}" ${isAnswered ? 'disabled' : ''} onclick="answerQuiz(${idx}, ${oIdx})">
+              <strong>${String.fromCharCode(65 + oIdx)}.</strong> <span>${escHtml(opt)}</span>
+            </button>
+          `;
+        }).join('');
+        return `
+          <div class="quiz-q" id="quiz-${idx}">
+            <div style="font-size:0.78rem; color:var(--primary); font-weight:700; margin-bottom:6px;">ข้อที่ ${idx + 1} / ${total} ${q.topic ? '• ' + escHtml(q.topic) : ''}</div>
+            <div style="font-weight:600; margin-bottom:10px; white-space:pre-line;">${escHtml(q.question)}</div>
+            ${opts}
+            <div class="quiz-exp" style="display:${isAnswered ? 'block' : 'none'}">
+              <strong>${chosen === q.answer ? '✅ ถูกต้อง!' : '❌ ยังไม่ถูก'} เฉลย:</strong> ${escHtml(q.explanation)}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      return `
+        <div class="lesson-header" style="--mod-color:#7c3aed">
+          <span class="pill">Exam Prep Quiz • บทละ 15 ข้อ</span>
+          <h2>แบบฝึกหัด: ${topicTitle}</h2>
+          <p class="lesson-summary">เลือกบทที่ต้องการฝึกด้านล่างได้ทันที มี 15 ข้อทุกบท พร้อมตรวจคำตอบและเก็บคะแนนแยกตามบทให้อัตโนมัติ</p>
+        </div>
+
+        <div class="quiz-selector">${pillsHtml}</div>
+
+        <div class="quiz-scoreboard">
+          <div class="quiz-stats">
+            <span>📝 ทำแล้ว: <strong>${answered}/${total}</strong> ข้อ</span>
+            <span style="color:var(--success)">✅ ถูก: <strong>${correct}</strong> คะแนน</span>
+          </div>
+          <button class="icon-btn" onclick="resetQuiz()">🔄 ล้างคำตอบชุดนี้</button>
+        </div>
+
+        ${qHtml}
+      `;
+    }
+
+    window.answerQuiz = function(qIdx, chosen) {
+      const topicId = state.quizTopic || 'lec1';
+      if (!state.quizAnswers[topicId]) state.quizAnswers[topicId] = {};
+      state.quizAnswers[topicId][qIdx] = chosen;
+      localStorage.setItem('itds241_quiz_answers', JSON.stringify(state.quizAnswers));
+      renderContent();
+    };
+
+    window.resetQuiz = function() {
+      const topicId = state.quizTopic || 'lec1';
+      delete state.quizAnswers[topicId];
+      localStorage.setItem('itds241_quiz_answers', JSON.stringify(state.quizAnswers));
+      renderContent();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    function renderContent() {
+      const el = document.getElementById('content');
+      if (state.currentId === 'overview') {
+        el.innerHTML = renderOverview();
+        return;
+      }
+      if (state.currentId === 'quiz') {
+        el.innerHTML = renderQuiz();
+        return;
+      }
+
+      const idx = LESSONS.findIndex(l => l.id === state.currentId);
+      const lesson = LESSONS[idx] || LESSONS[0];
+      const modColor = MODULE_COLORS[lesson.group] || '#4f46e5';
+      const isDone = state.completed.includes(lesson.id);
+      const prev = idx > 0 ? LESSONS[idx - 1] : null;
+      const next = idx < LESSONS.length - 1 ? LESSONS[idx + 1] : null;
+
+      document.getElementById('breadcrumb').innerHTML = `${lesson.group} &nbsp;/&nbsp; <strong>${lesson.badge}</strong>`;
+
+      el.innerHTML = `
+        <div style="--mod-color:${modColor}">
+          <div class="lesson-header">
+            <div class="lesson-meta">
+              <span class="pill" style="background:${modColor}18; color:${modColor}">${lesson.group} • ${lesson.badge}</span>
+              <button class="done-btn ${isDone ? 'completed' : ''}" onclick="toggleComplete('${lesson.id}')">
+                ${isDone ? '✓ อ่านบทนี้จบแล้ว' : '○ ทำเครื่องหมายว่าอ่านแล้ว'}
+              </button>
+            </div>
+            <h2>${lesson.title}</h2>
+            <p class="lesson-summary">${lesson.summary}</p>
+          </div>
+          ${lesson.html}
+          <div class="quiz-cta">
+            <div>
+              <strong style="display:block; font-size:0.98rem;">อ่านบทนี้จบแล้ว ลองทำแบบฝึกหัดเลยไหม?</strong>
+              <span style="font-size:0.84rem; color:var(--text-muted);">มีโจทย์ทบทวนเฉพาะ ${lesson.badge} จำนวน 15 ข้อ พร้อมเฉลยละเอียด</span>
+            </div>
+            <button class="quiz-cta-btn" onclick="openLessonQuiz('${lesson.id}')">📝 ทำแบบฝึกหัด ${lesson.badge} (15 ข้อ)</button>
+          </div>
+          <div class="pager">
+            <button class="pager-btn" ${prev ? `onclick="selectPage('${prev.id}')"` : 'disabled'}>
+              ← ${prev ? prev.badge + ': ' + prev.shortTitle : 'บทแรก'}
+            </button>
+            <button class="pager-btn" ${next ? `onclick="selectPage('${next.id}')"` : `onclick="selectPage('quiz')"`}>
+              ${next ? next.badge + ': ' + next.shortTitle + ' →' : 'ไปทำแบบฝึกหัด Quiz →'}
+            </button>
+          </div>
+        </div>
+      `;
+      enhanceCodeBlocks();
+    }
+
+    applyTheme();
+    applyFontSize();
+    updateProgress();
+    renderNav();
+    renderContent();
+  </script>
+</body>
+</html>
